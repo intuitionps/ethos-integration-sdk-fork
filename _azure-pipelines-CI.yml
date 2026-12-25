@@ -28,7 +28,7 @@ steps:
         $headers = @{ "Authorization" = "Bearer $(GitHubToken)"}
         $uri = 'https://api.github.com/repos/$(Build.Repository.Name)/commits/$(Build.SourceVersion)/pulls'
         Write-Output "uri = $uri"
-        $response = Invoke-WebRequest -Uri $uri -Headers $headers -Method Get
+        $response = Invoke-WebRequest -UseBasicParsing -Uri $uri -Headers $headers -Method Get
         $content = $response.content | ConvertFrom-Json
         # Check if the $content is not empty and iterate through each pull request
         if (-not ($content -and $content.Count -gt 0)) {
@@ -159,7 +159,7 @@ steps:
         }
         $uri = 'https://ca-intuition-devops-sonarqube.azurewebsites.net/api/qualitygates/project_status?projectKey=$(SonarQubeProjectKey)&branch=$(Build.SourceBranchName)'
         Write-Output "uri = $uri"
-        $response = Invoke-WebRequest -Uri $uri -Headers $headers -Method Get
+        $response = Invoke-WebRequest -UseBasicParsing -Uri $uri -Headers $headers -Method Get
         $content = $response.Content | ConvertFrom-Json
         $status = $content.projectStatus.status
         Write-Output "SonarQube Project Status = $status"

@@ -80,7 +80,7 @@ steps:
         }
         $uri = 'https://ca-intuition-devops-sonarqube.azurewebsites.net/api/qualitygates/project_status?projectKey=$(SonarQubeProjectKey)&pullRequest=$(system.pullRequest.pullRequestNumber)'
         Write-Output "uri = $uri"
-        $response = Invoke-WebRequest -Uri $uri -Headers $headers -Method Get
+        $response = Invoke-WebRequest -UseBasicParsing -Uri $uri -Headers $headers -Method Get
         $content = $response.Content | ConvertFrom-Json
         $status = $content.projectStatus.status
         Write-Output "SonarQube Project Status = $status"
